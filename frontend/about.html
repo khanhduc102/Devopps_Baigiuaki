@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="hero compact">
+        <p class="eyebrow">Thong tin sinh vien</p>
+        <h1>Trang /about</h1>
+        <p class="subtitle">
+          Trang nay lay thong tin tu backend de dap ung yeu cau ve ho ten, ma
+          so sinh vien va lop.
+        </p>
+        <div class="hero-actions">
+          <a class="button secondary" href="/">Ve trang chu</a>
+        </div>
+      </section>
+
+      <section class="card about-card">
+        <div class="about-grid">
+          <div>
+            <p class="label">Ho ten sinh vien</p>
+            <h2 id="student-name">Dang tai...</h2>
+          </div>
+          <div>
+            <p class="label">Ma so sinh vien</p>
+            <h2 id="student-id">Dang tai...</h2>
+          </div>
+          <div>
+            <p class="label">Lop</p>
+            <h2 id="student-class">Dang tai...</h2>
+          </div>
+          <div>
+            <p class="label">Ten ung dung</p>
+            <h2 id="app-name">Dang tai...</h2>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      async function loadAbout() {
+        const response = await fetch("/api/about");
+        const data = await response.json();
+        document.getElementById("student-name").textContent = data.student_name;
+        document.getElementById("student-id").textContent = data.student_id;
+        document.getElementById("student-class").textContent = data.student_class;
+        document.getElementById("app-name").textContent = data.app_name;
+      }
+
+      loadAbout().catch(() => {
+        document.getElementById("student-name").textContent = "Khong the tai du lieu";
+      });
+    </script>
+  </body>
+  </html>
+
