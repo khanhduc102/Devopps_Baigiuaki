@@ -7,7 +7,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from psycopg.rows import dict_row
 
-APP_NAME = os.getenv("APP_NAME", "DevOps Student Task Tracker")
+APP_NAME = os.getenv("APP_NAME", "Ứng dụng quản lý công việc DevOps")
 DB_URL = os.getenv(
     "DB_URL",
     "postgresql://devops_user:devops_pass@db:5432/devops_tasks",
@@ -70,11 +70,22 @@ def health_check():
 @app.get("/api/about")
 def about():
     return {
-        "student_name": os.getenv("STUDENT_NAME", "Nguyen Van A"),
-        "student_id": os.getenv("STUDENT_ID", "22123456"),
-        "student_class": os.getenv("STUDENT_CLASS", "D21CQCN01-N"),
+        "student_name": os.getenv("STUDENT_NAME", "Phan Khánh Đức"),
+        "student_id": os.getenv("STUDENT_ID", "2251220178"),
+        "student_class": os.getenv("STUDENT_CLASS", "22CT4"),
         "app_name": APP_NAME,
         "db_host": os.getenv("DB_HOST", "db"),
+        "requirements_done": [
+            "Có Backend + Frontend + Database PostgreSQL",
+            "Có ít nhất 2 API: GET /api/tasks và POST /api/tasks",
+            'Có endpoint /health trả về { "status": "ok" }',
+            "Có trang /about hiển thị thông tin sinh viên",
+            "Có sử dụng biến môi trường: PORT, DB_HOST, DB_URL, APP_NAME",
+            "Có Dockerfile cho Backend",
+            "Có Dockerfile cho Frontend",
+            "Có docker-compose.yml chạy toàn bộ hệ thống",
+            "Dữ liệu được lưu trong database thật, không hard-code",
+        ],
     }
 
 
@@ -111,4 +122,3 @@ def create_task(task: TaskCreate):
         raise HTTPException(status_code=500, detail="Cannot create task")
 
     return created_task
-

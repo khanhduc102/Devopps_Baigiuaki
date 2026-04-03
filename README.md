@@ -1,32 +1,32 @@
 # DevOps Mini Project
 
-## Phan A - Thong tin chung
+## Phần A - Thông tin chung
 
-### 1. Thong tin sinh vien
-- Ho ten: Nguyen Van A
-- MSSV: 22123456
-- Lop: D21CQCN01-N
+### 1. Thông tin sinh viên
+- Họ tên: Phan Khánh Đức
+- MSSV: 2251220178
+- Lop: Chưa cập nhật
 
-### 2. Gioi thieu ung dung
-Ung dung `DevOps Student Task Tracker` la mot he thong quan ly cong viec don gian gom:
+### 2. Giới thiệu ứng dụng
+Ứng dụng `Ứng dụng quản lý công việc DevOps` là một hệ thống quản lý công việc đơn giản gồm:
 - Backend FastAPI
 - Frontend Nginx + HTML/CSS/JavaScript
 - Database PostgreSQL
 
-Ung dung cho phep hien thi danh sach cong viec tu backend, them cong viec moi bang form, luu du lieu vao database that va xem thong tin sinh vien tai trang `/about`.
+Ứng dụng cho phép hiển thị danh sách công việc từ backend, thêm công việc mới bằng form, lưu dữ liệu vào database thật và xem thông tin sinh viên tại trang `/about`.
 
-### 3. Tinh nang
-- `GET /api/tasks`: Lay danh sach cong viec
-- `POST /api/tasks`: Them cong viec moi vao PostgreSQL
-- `GET /health`: Kiem tra trang thai he thong, tra ve `{ "status": "ok" }`
-- `GET /about`: Trang hien thi thong tin sinh vien
-- Su dung bien moi truong: `PORT`, `DB_HOST`, `DB_URL`, `APP_NAME`
+### 3. Tính năng
+- `GET /api/tasks`: Lấy danh sách công việc
+- `POST /api/tasks`: Thêm công việc mới vào PostgreSQL
+- `GET /health`: Kiểm tra trạng thái hệ thống, trả về `{ "status": "ok" }`
+- `GET /about`: Trang hiển thị thông tin sinh viên
+- Sử dụng biến môi trường: `PORT`, `DB_HOST`, `DB_URL`, `APP_NAME`
 
 ### 4. Use cases
-- Sinh vien mo trang chu de xem danh sach cong viec da luu trong database
-- Sinh vien nhap tieu de va mo ta de them cong viec moi
-- Giang vien kiem tra `health check` cua he thong qua endpoint `/health`
-- Giang vien mo `/about` de xem thong tin sinh vien
+- Sinh viên mở trang chủ để xem danh sách công việc đã lưu trong database
+- Sinh viên nhập tiêu đề và mô tả để thêm công việc mới
+- Giảng viên kiểm tra `health check` của hệ thống qua endpoint `/health`
+- Giảng viên mở `/about` để xem thông tin sinh viên
 
 ## Cau truc thu muc
 

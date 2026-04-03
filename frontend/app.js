@@ -11,7 +11,7 @@ function setStatus(text, isError = false) {
 function renderTasks(tasks) {
   if (!tasks.length) {
     taskList.innerHTML =
-      '<div class="task empty">Chua co cong viec nao. Hay them du lieu dau tien.</div>';
+      '<div class="task empty">Chưa có công việc nào. Hãy thêm dữ liệu đầu tiên.</div>';
     return;
   }
 
@@ -23,7 +23,7 @@ function renderTasks(tasks) {
             <h3>${task.title}</h3>
             <span>#${task.id}</span>
           </div>
-          <p>${task.description || "Khong co mo ta"}</p>
+          <p>${task.description || "Không có mô tả"}</p>
           <small>${new Date(task.created_at).toLocaleString("vi-VN")}</small>
         </article>
       `
@@ -32,15 +32,15 @@ function renderTasks(tasks) {
 }
 
 async function loadTasks() {
-  setStatus("Dang dong bo...");
+  setStatus("Đang đồng bộ...");
   const response = await fetch("/api/tasks");
   if (!response.ok) {
-    throw new Error("Cannot load tasks");
+    throw new Error("Không thể tải danh sách công việc");
   }
 
   const tasks = await response.json();
   renderTasks(tasks);
-  setStatus("Ket noi thanh cong");
+  setStatus("Kết nối thành công");
 }
 
 async function createTask(event) {
@@ -51,7 +51,7 @@ async function createTask(event) {
     description: formData.get("description").trim(),
   };
 
-  setStatus("Dang luu du lieu...");
+  setStatus("Đang lưu dữ liệu...");
 
   const response = await fetch("/api/tasks", {
     method: "POST",
@@ -62,7 +62,7 @@ async function createTask(event) {
   });
 
   if (!response.ok) {
-    setStatus("Luu that bai", true);
+    setStatus("Lưu thất bại", true);
     return;
   }
 
@@ -71,12 +71,12 @@ async function createTask(event) {
 }
 
 taskForm.addEventListener("submit", (event) => {
-  createTask(event).catch(() => setStatus("Luu that bai", true));
+  createTask(event).catch(() => setStatus("Lưu thất bại", true));
 });
 
 refreshButton.addEventListener("click", () => {
-  loadTasks().catch(() => setStatus("Tai du lieu that bai", true));
+  loadTasks().catch(() => setStatus("Tải dữ liệu thất bại", true));
 });
 
-loadTasks().catch(() => setStatus("Tai du lieu that bai", true));
+loadTasks().catch(() => setStatus("Tải dữ liệu thất bại", true));
 

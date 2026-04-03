@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>About</title>
+    <title>Trang thông tin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -15,36 +15,44 @@
   <body>
     <main class="layout">
       <section class="hero compact">
-        <p class="eyebrow">Thong tin sinh vien</p>
-        <h1>Trang /about</h1>
+        <p class="eyebrow">Trang thông tin</p>
+        <h1>Thông tin sinh viên và đối chiếu yêu cầu</h1>
         <p class="subtitle">
-          Trang nay lay thong tin tu backend de dap ung yeu cau ve ho ten, ma
-          so sinh vien va lop.
+          Trang này hiển thị thông tin sinh viên và tổng hợp các yêu cầu trong
+          file PDF mà project đã thực hiện được.
         </p>
         <div class="hero-actions">
-          <a class="button secondary" href="/">Ve trang chu</a>
+          <a class="button secondary" href="/">Về trang chủ</a>
         </div>
       </section>
 
       <section class="card about-card">
         <div class="about-grid">
           <div>
-            <p class="label">Ho ten sinh vien</p>
-            <h2 id="student-name">Dang tai...</h2>
+            <p class="label">Họ tên sinh viên</p>
+            <h2 id="student-name">Đang tải...</h2>
           </div>
           <div>
-            <p class="label">Ma so sinh vien</p>
-            <h2 id="student-id">Dang tai...</h2>
+            <p class="label">Mã số sinh viên</p>
+            <h2 id="student-id">Đang tải...</h2>
           </div>
           <div>
-            <p class="label">Lop</p>
-            <h2 id="student-class">Dang tai...</h2>
+            <p class="label">Lớp</p>
+            <h2 id="student-class">Đang tải...</h2>
           </div>
           <div>
-            <p class="label">Ten ung dung</p>
-            <h2 id="app-name">Dang tai...</h2>
+            <p class="label">Tên ứng dụng</p>
+            <h2 id="app-name">Đang tải...</h2>
           </div>
         </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">
+          <h2>Các yêu cầu đã làm được theo đề PDF</h2>
+          <span class="badge">Đã hoàn thành</span>
+        </div>
+        <div id="requirements-list" class="requirement-list"></div>
       </section>
     </main>
 
@@ -56,10 +64,22 @@
         document.getElementById("student-id").textContent = data.student_id;
         document.getElementById("student-class").textContent = data.student_class;
         document.getElementById("app-name").textContent = data.app_name;
+        document.getElementById("requirements-list").innerHTML = data.requirements_done
+          .map(
+            (item) => `
+              <article class="requirement-item">
+                <span class="checkmark">Đã làm</span>
+                <p>${item}</p>
+              </article>
+            `
+          )
+          .join("");
       }
 
       loadAbout().catch(() => {
-        document.getElementById("student-name").textContent = "Khong the tai du lieu";
+        document.getElementById("student-name").textContent = "Không thể tải dữ liệu";
+        document.getElementById("requirements-list").innerHTML =
+          '<div class="task empty">Không thể tải danh sách yêu cầu đã hoàn thành.</div>';
       });
     </script>
   </body>

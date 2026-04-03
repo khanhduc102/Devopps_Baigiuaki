@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>DevOps Student Task Tracker</title>
+    <title>Ứng dụng quản lý công việc DevOps</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -15,30 +15,30 @@
   <body>
     <main class="layout">
       <section class="hero">
-        <p class="eyebrow">DevOps Mini Project</p>
-        <h1>Task Tracker cho sinh vien</h1>
+        <p class="eyebrow">Bài giữa kỳ DevOps</p>
+        <h1>Ứng dụng quản lý công việc cho sinh viên</h1>
         <p class="subtitle">
-          Frontend hien thi du lieu tu backend, cho phep them cong viec moi va
-          luu du lieu vao PostgreSQL.
+          Frontend hiển thị dữ liệu từ backend, cho phép thêm công việc mới và
+          lưu dữ liệu vào PostgreSQL.
         </p>
         <div class="hero-actions">
-          <a class="button primary" href="#task-form">Them cong viec</a>
-          <a class="button secondary" href="/about">Trang /about</a>
+          <a class="button primary" href="#task-form">Thêm công việc</a>
+          <a class="button secondary" href="/about">Trang thông tin</a>
         </div>
       </section>
 
       <section class="card form-card">
         <div class="section-title">
-          <h2>Them cong viec</h2>
-          <span id="status-badge" class="badge">Dang tai...</span>
+          <h2>Thêm công việc</h2>
+          <span id="status-badge" class="badge">Đang tải...</span>
         </div>
         <form id="task-form">
           <label>
-            Tieu de
+            Tiêu đề
             <input id="title" name="title" type="text" maxlength="120" required />
           </label>
           <label>
-            Mo ta
+            Mô tả
             <textarea
               id="description"
               name="description"
@@ -46,15 +46,15 @@
               maxlength="500"
             ></textarea>
           </label>
-          <button class="button primary" type="submit">Luu vao database</button>
+          <button class="button primary" type="submit">Lưu vào cơ sở dữ liệu</button>
         </form>
       </section>
 
       <section class="card">
         <div class="section-title">
-          <h2>Danh sach cong viec</h2>
+          <h2>Danh sách công việc</h2>
           <button id="refresh-button" class="button ghost" type="button">
-            Tai lai
+            Tải lại
           </button>
         </div>
         <div id="task-list" class="task-list"></div>
