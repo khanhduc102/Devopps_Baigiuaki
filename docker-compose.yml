@@ -1,0 +1,53 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: devops-postgres
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    container_name: devops-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      PORT: ${PORT}
+      APP_NAME: ${APP_NAME}
+      DB_HOST: ${DB_HOST}
+      DB_URL: ${DB_URL}
+      STUDENT_NAME: ${STUDENT_NAME}
+      STUDENT_ID: ${STUDENT_ID}
+      STUDENT_CLASS: ${STUDENT_CLASS}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${PORT}:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: devops-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  postgres_data:
+
